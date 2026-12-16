@@ -31,29 +31,26 @@ export function readProps(schema: z.ZodType, node?: ElementNode): PropsResult {
 
   if (inner instanceof z.ZodObject) {
     const props: Record<string, unknown> = {};
-    const children = node.children.filter(
-      (child): child is ElementNode => child.kind === 'element',
-    );
-    const names = new Set<string>();
-    for (const child of children) {
-      if (names.has(child.tag))
+    const fields = new Map<string, ElementNode>();
+    let hasBareText = false;
+    for (const child of node.children) {
+      if (child.kind === 'text') {
+        if (child.value.trim()) hasBareText = true;
+        continue;
+      }
+      if (fields.has(child.tag))
         return invalid(`Duplicate prop <${child.tag}> in <${node.tag}>.`);
       if (!Object.hasOwn(inner.shape, child.tag))
         return invalid(`Unknown prop <${child.tag}> in <${node.tag}>.`);
-      names.add(child.tag);
+      fields.set(child.tag, child);
     }
-    if (
-      node.children.some((child) => child.kind === 'text' && child.value.trim())
-    ) {
+    if (hasBareText) {
       return invalid(
         `Object <${node.tag}> must contain prop tags, not bare text.`,
       );
     }
     for (const [key, field] of Object.entries(inner.shape)) {
-      const result = readProps(
-        field as z.ZodType,
-        children.find((child) => child.tag === key),
-      );
+      const result = readProps(field as z.ZodType, fields.get(key));
       if (result.status === 'invalid') return result;
       if (result.status === 'ready') props[key] = result.value;
     }

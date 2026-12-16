@@ -125,4 +125,31 @@ describe('streaming props', () => {
       'invalid',
     );
   });
+
+  it('matches out-of-order tags by field name while preserving omitted defaults', () => {
+    const parser = new MarkupParser();
+    parser.append(
+      '<card-view> <count>42</count>\n<title>Sales</title></card-view>',
+    );
+    const fields = z.object({
+      title: z.string(),
+      active: z.boolean().default(false),
+      count: z.number(),
+    });
+    expect(readProps(fields, parser.roots[0] as ElementNode)).toEqual({
+      status: 'ready',
+      value: { title: 'Sales', active: false, count: 42 },
+    });
+  });
+
+  it('reports duplicate tags even if the first value is empty', () => {
+    const parser = new MarkupParser();
+    parser.append(
+      '<line-chart><title></title><title>Sales</title></line-chart>',
+    );
+    expect(state(parser)).toEqual({
+      status: 'invalid',
+      message: 'Duplicate prop <title> in <line-chart>.',
+    });
+  });
 });
