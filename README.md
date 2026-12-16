@@ -7,11 +7,11 @@
 [![React](https://img.shields.io/badge/React-18.2%20%7C%2019-149eca?style=flat)](https://react.dev/)
 [![Zod](https://img.shields.io/badge/Zod-4-3068b7?style=flat)](https://zod.dev/)
 
-[Playground](#try-the-playground) · [Inline chat](#try-inline-chat) · [How It Works](#how-it-works) · [Tailwind example](#tailwind-css) · [API](#the-three-apis) · [Contributing](CONTRIBUTING.md)
+[**Live demo**](https://xiaoosi.github.io/streamtag-ui/?demo) · [Playground](https://xiaoosi.github.io/streamtag-ui/) · [Inline chat](#try-inline-chat) · [How It Works](#how-it-works) · [Tailwind example](#tailwind-css) · [API](#the-three-apis) · [Contributing](CONTRIBUTING.md)
 
-When a model writes `120`, should your chart briefly plot `1` and `12`?
+[Open the chart demo](https://xiaoosi.github.io/streamtag-ui/?demo) and click **Revenue** in the legend while the second line is drawing. Your selection stays in place as new data arrives. The demo replays sample markup locally, so you can try it without an API key.
 
-StreamTag UI waits for the closing tag before plotting `120`. The next point can arrive while you interact with the same chart. Use HTML for layout and register your existing React components with Zod. Generated JavaScript never runs.
+Use HTML for layout and register your existing React components with Zod. StreamTag UI updates their props as the model responds, without running generated JavaScript.
 
 [Watch the chart replay](docs/media/chart-replay.mp4) · [Try it locally without an API key](#try-the-playground)
 
@@ -92,7 +92,7 @@ flowchart LR
 3. **Publish valid values.** Text can grow while its tag is open. Numbers, booleans, enums, and literals wait for a closing tag. Objects and array entries become available when their current values satisfy the schema.
 4. **Update the existing UI.** Changed props flow into the mounted component. A series can start with an empty array, gain complete points, and be joined by a second series before the entire chart closes.
 
-For example, `<item>12` contributes no numeric point yet. After `0</item>` arrives, the chart receives `120` once. It never receives the intermediate values `1` or `12`. See [streaming semantics](docs/streaming.md) for nested objects, fallbacks, and errors.
+Numeric values wait for their closing tag. For example, after `<item>58` the parser can still receive `.75</item>`, so the chart gets a single point at `58.75`. Text chunks can span multiple tokens or split a tag. See [streaming semantics](docs/streaming.md) for nested objects, fallbacks, and errors.
 
 ## The three APIs
 
