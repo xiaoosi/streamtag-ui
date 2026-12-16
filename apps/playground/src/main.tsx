@@ -1,3 +1,4 @@
+import { Demo, demoSource } from './Demo';
 import { StrictMode, useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { getComponentDescriptions, StreamRenderer } from 'streamtag-ui';
@@ -12,6 +13,12 @@ import './tailwind.css';
 import './styles.css';
 
 const examples = {
+  chart: {
+    label: 'Chart replay',
+    note: 'ECharts · two series',
+    source: demoSource,
+    components: reportComponents,
+  },
   report: {
     label: 'Revenue report',
     note: 'CSS layout · ECharts · React table',
@@ -33,9 +40,13 @@ const examples = {
 };
 
 function Playground() {
-  const [exampleId, setExampleId] = useState<keyof typeof examples>('report');
+  const initial =
+    new URLSearchParams(location.search).get('edit') === 'chart'
+      ? 'chart'
+      : 'report';
+  const [exampleId, setExampleId] = useState<keyof typeof examples>(initial);
   const example = examples[exampleId];
-  const [source, setSource] = useState(report);
+  const [source, setSource] = useState(examples[initial].source);
   const [mode, setMode] = useState<'markup' | 'catalog' | 'issues'>('markup');
   const [issues, setIssues] = useState<StreamIssue[]>([]);
   const [generation, setGeneration] = useState(0);
@@ -86,7 +97,9 @@ function Playground() {
           StreamTag UI
         </a>
         <span className="header-divider" />
-        <span className="header-context">Playground</span>
+        <a className="header-context" href="?demo">
+          Watch demo ↗
+        </a>
       </header>
       <main>
         <section className="page-heading">
@@ -355,6 +368,10 @@ function Playground() {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Playground />
+    {new URLSearchParams(location.search).has('demo') ? (
+      <Demo />
+    ) : (
+      <Playground />
+    )}
   </StrictMode>,
 );

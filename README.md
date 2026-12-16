@@ -1,6 +1,6 @@
 # StreamTag UI
 
-**Streaming generative UI for React.**
+**Stream LLM output into your own React components, one chart point at a time.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-18181b?style=flat)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?style=flat)](https://www.typescriptlang.org/)
@@ -9,7 +9,11 @@
 
 [Playground](#try-the-playground) · [Inline chat](#try-inline-chat) · [How It Works](#how-it-works) · [Tailwind example](#tailwind-css) · [API](#the-three-apis) · [Contributing](CONTRIBUTING.md)
 
-Render HTML layouts and your schema-defined React components progressively from LLM output. Text appears as it arrives; charts gain complete data points and new series while the rest of the reply is still streaming. StreamTag UI updates your registered components without executing generated JavaScript.
+When a model writes `120`, should your chart briefly plot `1` and `12`?
+
+StreamTag UI waits for the closing tag before plotting `120`. The next point can arrive while you interact with the same chart. Use HTML for layout and register your existing React components with Zod. Generated JavaScript never runs.
+
+[Watch the chart replay](docs/media/chart-replay.mp4) · [Try it locally without an API key](#try-the-playground)
 
 [![Live inline chat: a natural-language request becomes a growing two-series chart and profit table, followed by an answer in the same conversation.](docs/media/inline-chat.gif)](docs/media/inline-chat.mp4)
 
@@ -50,7 +54,9 @@ pnpm install
 pnpm dev
 ```
 
-Open the local URL printed by Vite. Press **Play stream** to replay a fictional report with an ECharts line chart and a React table. No API key, remote font, or model account is needed. Use one-character chunks to inspect partial numbers, pause or step the stream, edit the markup, and inspect generated model instructions or errors.
+Open the local URL printed by Vite and click **Watch demo** (or append `?demo`). Pause the stream, inspect the markup, then choose **Edit in playground** to change the chart.
+
+For the full report, select **Revenue report** and press **Play stream** to replay a fictional report with an ECharts line chart and a React table. No API key, remote font, or model account is needed. Use one-character chunks to inspect partial numbers, pause or step the stream, edit the markup, and inspect generated model instructions or errors.
 
 The playground is a deterministic replay tool. It does not connect to a model service or manage API keys.
 

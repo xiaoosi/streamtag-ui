@@ -662,7 +662,6 @@ button:not(:disabled):hover {
     height: 56px;
     gap: 14px;
   }
-  .header-context,
   .header-divider,
   .replay-label {
     display: none;
