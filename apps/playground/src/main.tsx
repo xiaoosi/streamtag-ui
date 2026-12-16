@@ -1,4 +1,4 @@
-import { Demo, demoSource } from './Demo';
+import { Demo, demoComponents, demoSource } from './Demo';
 import { StrictMode, useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { getComponentDescriptions, StreamRenderer } from 'streamtag-ui';
@@ -14,10 +14,10 @@ import './styles.css';
 
 const examples = {
   chart: {
-    label: 'Chart replay',
-    note: 'ECharts · two series',
+    label: 'HTML + React chat',
+    note: 'HTML · ECharts · Profit slider',
     source: demoSource,
-    components: reportComponents,
+    components: demoComponents,
   },
   report: {
     label: 'Revenue report',

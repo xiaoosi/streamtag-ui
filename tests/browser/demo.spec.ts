@@ -3,6 +3,11 @@ import { expect, test } from '@playwright/test';
 test('demo pauses, keeps the chart mounted, then replays', async ({ page }) => {
   await page.goto('/?demo');
   const chart = page.getByTestId('line-chart');
+  await expect(page.locator('.result p').first()).toContainText('48%');
+  await expect(chart).toHaveAttribute('data-points', /^[1-6]$/, {
+    timeout: 8000,
+  });
+  await expect(page.getByRole('slider')).toHaveCount(0);
   await page.getByRole('button', { name: 'Pause' }).click();
   const points = await chart.getAttribute('data-points');
   await chart.evaluate((el) => el.setAttribute('data-original', 'yes'));
@@ -14,8 +19,16 @@ test('demo pauses, keeps the chart mounted, then replays', async ({ page }) => {
   });
   await expect(chart).toHaveAttribute('data-points', '12');
   await expect(chart).toHaveAttribute('data-original', 'yes');
+  await expect(page.locator('.result p').last()).toContainText(
+    'Try the slider',
+  );
+  const slider = page.getByRole('slider', { name: 'Cost reduction' });
+  await expect(page.locator('.profit-box output')).toHaveText('$55.00k');
+  await slider.press('End');
+  await expect(page.locator('.profit-box output')).toHaveText('$64.30k');
   await page.getByRole('button', { name: 'Replay' }).click();
-  await expect(chart).toHaveAttribute('data-points', '1');
+  await expect(slider).toHaveCount(0);
+  await expect(chart).toHaveCount(0);
   await page.getByText('Edit in playground', { exact: false }).click();
   await expect(page.getByLabel('Example', { exact: true })).toHaveValue(
     'chart',
@@ -30,6 +43,13 @@ test('reduced motion shows a complete chart on mobile', async ({ page }) => {
     'data-points',
     '12',
   );
+  await expect(page.locator('.source-part b')).toHaveText([
+    'HTML',
+    'React',
+    'HTML',
+    'React',
+  ]);
+  await expect(page.getByRole('slider')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     360,
   );

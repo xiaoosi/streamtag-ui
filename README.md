@@ -1,6 +1,6 @@
 # StreamTag UI
 
-**Stream LLM output into your own React components, one chart point at a time.**
+**Stream HTML and your React components in a single AI reply.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-18181b?style=flat)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?style=flat)](https://www.typescriptlang.org/)
@@ -9,11 +9,11 @@
 
 [**Live demo**](https://xiaoosi.github.io/streamtag-ui/?demo) · [Playground](https://xiaoosi.github.io/streamtag-ui/) · [Inline chat](#try-inline-chat) · [How It Works](#how-it-works) · [Tailwind example](#tailwind-css) · [API](#the-three-apis) · [Contributing](CONTRIBUTING.md)
 
-[Open the chart demo](https://xiaoosi.github.io/streamtag-ui/?demo) and click **Revenue** in the legend while the second line is drawing. Your selection stays in place as new data arrives. The demo replays sample markup locally, so you can try it without an API key.
+[Try the interactive reply](https://xiaoosi.github.io/streamtag-ui/?demo). A paragraph of HTML introduces a React chart. Another paragraph asks what happens if costs fall. Drag the React slider to recalculate June profit, then open the same markup in the playground. The demo replays fictional data locally without an API key.
 
 Use HTML for layout and register your existing React components with Zod. StreamTag UI updates their props as the model responds, without running generated JavaScript.
 
-[Watch the chart replay](docs/media/chart-replay.mp4) · [Try it locally without an API key](#try-the-playground)
+[Watch the mixed reply](docs/media/chart-replay.mp4) · [Try it locally without an API key](#try-the-playground)
 
 [![Live inline chat: a natural-language request becomes a growing two-series chart and profit table, followed by an answer in the same conversation.](docs/media/inline-chat.gif)](docs/media/inline-chat.mp4)
 
