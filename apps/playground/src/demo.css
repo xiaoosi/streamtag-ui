@@ -83,38 +83,35 @@
   color: white;
 }
 
-.blocks {
-  padding-top: 5px;
-}
-.source-part {
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  align-items: start;
-  gap: 8px;
-  color: #9fcaff;
-  padding: 8px 0;
-}
-.source-part[data-kind='React'] {
-  color: #75eed2;
-}
-.source-part b {
+.markup-stream {
   font:
-    600 11px/20px Menlo,
+    14px/21px Menlo,
     monospace;
-  background: #ffffff10;
-  border-radius: 5px;
-  text-align: center;
-}
-.source-part pre {
-  font:
-    13px/19px Menlo,
-    monospace;
-  max-height: 133px;
-  min-width: 0;
+  height: 394px;
   overflow: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  margin: 0;
+  margin: 14px 0 0;
+  color: #f4f7ff;
+  scrollbar-color: #526583 transparent;
+  scrollbar-width: thin;
+}
+.markup-stream .html-tag {
+  color: #91bcff;
+}
+.markup-stream .component-tag {
+  color: #5ff1c2;
+  font-weight: 700;
+}
+.markup-stream .prop-tag {
+  color: #d4adff;
+}
+.markup-stream .item-tag {
+  color: #b5c3e0;
+}
+.markup-stream .markup-number {
+  color: #ffcb74;
+  font-weight: 600;
 }
 .prompt {
   margin: 16px 0 12px auto;
@@ -228,26 +225,12 @@
   .showcase section {
     grid-template-rows: 150px minmax(405px, auto);
   }
-  .blocks {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 108px;
-    overflow: hidden;
-    padding: 0;
-  }
-  .source-part {
-    padding: 3px 0;
-    grid-template-columns: 44px 1fr;
-  }
-  .source-part pre {
+  .markup-stream {
     font:
-      11px/16px Menlo,
+      12px/16px Menlo,
       monospace;
-    height: 20px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    height: 112px;
+    margin-top: 5px;
   }
   .prompt {
     font-size: 13px;

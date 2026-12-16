@@ -43,14 +43,29 @@ test('reduced motion shows a complete chart on mobile', async ({ page }) => {
     'data-points',
     '12',
   );
-  await expect(page.locator('.source-part b')).toHaveText([
-    'HTML',
-    'React',
-    'HTML',
-    'React',
+  const code = page.getByLabel('Streamed markup');
+  await expect(code).toHaveCount(1);
+  await expect(code.locator('.component-tag')).toHaveText([
+    '<line-chart>',
+    '</line-chart>',
+    '<profit-slider>',
+    '</profit-slider>',
   ]);
+  await expect(code.locator('.html-tag').first()).toHaveText('<p>');
+  await expect
+    .poll(() =>
+      code.evaluate(
+        (el) =>
+          el.scrollHeight > el.clientHeight &&
+          el.scrollTop + el.clientHeight >= el.scrollHeight - 2,
+      ),
+    )
+    .toBe(true);
+  const reply = await code.textContent();
   await expect(page.getByRole('slider')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     360,
   );
+  await page.getByText('Edit in playground', { exact: false }).click();
+  await expect(page.locator('textarea').first()).toHaveValue(reply!);
 });

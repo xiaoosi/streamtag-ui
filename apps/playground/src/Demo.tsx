@@ -40,14 +40,8 @@ export const demoComponents = [
   }),
 ];
 
-const parts = [
-  {
-    kind: 'HTML',
-    source: `<p>Revenue rose <strong>48%</strong> from January to June. Costs grew 29%.</p>`,
-  },
-  {
-    kind: 'React',
-    source: `<line-chart>
+export const demoSource = `<p>Revenue rose <strong>48%</strong> from January to June. Costs grew 29%.</p>
+<line-chart>
   <title>Revenue vs. costs</title>
   <series>
     <item><name>Revenue</name>
@@ -65,49 +59,73 @@ const parts = [
       </data>
     </item>
   </series>
-</line-chart>`,
-  },
-  {
-    kind: 'HTML',
-    source: `<p>What if we cut June costs? <strong>Try the slider.</strong></p>`,
-  },
-  {
-    kind: 'React',
-    source: `<profit-slider>
+</line-chart>
+<p>What if we cut June costs? <strong>Try the slider.</strong></p>
+<profit-slider>
   <revenue>86</revenue>
   <cost>31</cost>
-</profit-slider>`,
-  },
-];
-export const demoSource = parts.map((p) => p.source).join('\n');
+</profit-slider>`;
 
-function SourceBlock({ kind, text }: { kind: string; text: string }) {
+const componentTags = new Set(
+  demoComponents.map((component) => component.name),
+);
+const htmlTags = new Set(['p', 'strong']);
+
+function MarkupStream({ text }: { text: string }) {
   const code = useRef<HTMLPreElement>(null);
+  const follow = useRef(true);
   useEffect(() => {
-    if (code.current)
-      code.current.scrollTop = text.endsWith('</line-chart>')
-        ? 0
-        : code.current.scrollHeight;
+    const el = code.current;
+    if (!el) return;
+    if (!text) follow.current = true;
+    if (follow.current) el.scrollTop = el.scrollHeight;
   }, [text]);
-  if (!text) return null;
   return (
-    <div className="source-part" data-kind={kind}>
-      <b>{kind}</b>
-      <pre ref={code}>{text}</pre>
-    </div>
+    <pre
+      className="markup-stream"
+      ref={code}
+      tabIndex={0}
+      aria-label="Streamed markup"
+      onScroll={({ currentTarget: el }) => {
+        follow.current = el.scrollHeight - el.clientHeight - el.scrollTop < 4;
+      }}
+    >
+      {text.split(/(<[^>]*>?|\d+%?)/).map((part, i) => {
+        if (/^\d/.test(part))
+          return (
+            <span key={i} className="markup-number">
+              {part}
+            </span>
+          );
+        if (!part.startsWith('<')) return part;
+        const tag = part.replace(/^<\/?|>$/g, '');
+        const kind = componentTags.has(tag)
+          ? 'component-tag'
+          : htmlTags.has(tag)
+            ? 'html-tag'
+            : tag === 'item'
+              ? 'item-tag'
+              : 'prop-tag';
+        return (
+          <span key={i} className={kind}>
+            {part}
+          </span>
+        );
+      })}
+    </pre>
   );
 }
 
 export function Demo() {
   const stream = useReplay(demoSource);
   useEffect(() => {
-    stream.setChunkSize(2);
-    stream.setIntervalMs(24);
+    stream.setChunkSize(5);
+    stream.setIntervalMs(60);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
       stream.complete();
     else stream.play();
   }, []);
-  let offset = 0;
+
   return (
     <div className="showcase">
       <nav>
@@ -128,16 +146,7 @@ export function Demo() {
             <header>
               Incoming markup <small>Sample replay</small>
             </header>
-            <div className="blocks">
-              {parts.map(({ kind, source }, i) => {
-                const text = stream.content.slice(
-                  offset,
-                  offset + source.length,
-                );
-                offset += source.length + 1;
-                return <SourceBlock key={i} kind={kind} text={text} />;
-              })}
-            </div>
+            <MarkupStream text={stream.content} />
           </div>
           <div className="result">
             <div className="prompt">
